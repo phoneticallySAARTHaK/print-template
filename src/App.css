@@ -31,7 +31,7 @@
       background-color: rgba(0, 0, 0, 0.3);
     }
 
-    &:modal,
+    &[open],
     &::backdrop {
       animation: fade-in var(--anim-duration) ease-in-out forwards;
     }
