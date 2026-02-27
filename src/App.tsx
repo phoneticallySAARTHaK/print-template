@@ -1,4 +1,4 @@
-import jsPDF from "jspdf";
+import type jsPDF from "jspdf";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import "./App.css";
 import { QRList } from "./components/QRList/QRList";
