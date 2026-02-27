@@ -1,16 +1,27 @@
-import type { FC } from "react";
-import type { QRItem } from "./types";
+import { useState, type FC } from "react";
+import type { QRItem, SheetConfig } from "./types";
 
 type SheetPreviewProps = {
   items: QRItem[];
+  onDownload: () => void;
+  sheetConfig: SheetConfig;
 };
 
-export const SheetPreview: FC<SheetPreviewProps> = ({ items }) => {
-  const A4_WIDTH_MM = 210;
-  const A4_HEIGHT_MM = 297;
-  const CELL_SIZE_MM = 25;
-  const COLUMNS = 5;
-  const ROWS = 7;
+export const SheetPreview: FC<SheetPreviewProps> = ({
+  items,
+  onDownload,
+  sheetConfig,
+}) => {
+  const {
+    widthMM: A4_WIDTH_MM,
+    heightMM: A4_HEIGHT_MM,
+    cellSizeMM: CELL_SIZE_MM,
+    columns: COLUMNS,
+    rows: ROWS,
+  } = sheetConfig;
+
+  const [isLoading, setIsLoading] = useState(false);
+
   return (
     <>
       <div className="flex items-center gap-4">
@@ -20,9 +31,17 @@ export const SheetPreview: FC<SheetPreviewProps> = ({ items }) => {
         </div>
         <button
           type="button"
-          className="ml-auto rounded bg-blue-600 px-2 py-1 text-sm text-white hover:bg-blue-700"
+          className="ml-auto rounded bg-blue-600 px-2 py-1 text-sm text-white hover:bg-blue-700 disabled:opacity-60"
+          onClick={() => {
+            setIsLoading(true);
+            setTimeout(() => {
+              onDownload();
+              setIsLoading(false);
+            }, 0);
+          }}
+          disabled={isLoading}
         >
-          Download
+          {isLoading ? "Generating..." : "Download"}
         </button>
       </div>
       <div
